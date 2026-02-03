@@ -72,7 +72,7 @@ func (cap CellCapacity) Validate() error {
 func NewCellPresence(
 	cellID, repAddress, repUrl, zone string,
 	capacity CellCapacity,
-	rootFSProviders, preloadedRootFSes, placementTags, optionalPlacementTags []string,
+	rootFSProviders, preloadedRootFSes, placementTags, optionalPlacementTags []string, rootfsMetadata []*RootfsMetadata,
 ) CellPresence {
 	var providers []*Provider
 	var pProviders []string
@@ -93,6 +93,7 @@ func NewCellPresence(
 		RootfsProviders:       providers,
 		PlacementTags:         placementTags,
 		OptionalPlacementTags: optionalPlacementTags,
+		RootfsMetadata:        rootfsMetadata,
 	}
 }
 
